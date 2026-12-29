@@ -31,7 +31,7 @@
     }
   }
   *{box-sizing:border-box}
-  .audience>*, .features>*, .steps>*, .pix-grid>*, .privacy>*{min-width:0}
+  .audience>*, .features>*, .steps>*, .pix-grid>*, .privacy>*, .depo-grid>*{min-width:0}
   img, svg{max-width:100%}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
@@ -188,6 +188,28 @@
   .privacy ul{margin:16px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:10px 26px; font-weight:700}
   .privacy li::before{content:"✓ "; color:#7fe3b4; font-weight:800}
 
+  /* depoimentos */
+  .depo-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px,100%), 430px));
+    gap:18px; justify-content:center}
+  .depo{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:30px 28px; margin:0; display:flex; flex-direction:column; gap:18px;
+    box-shadow:0 10px 28px rgba(7,61,107,.08)}
+  .depo .quote{font-size:1.28rem; line-height:1.45; font-weight:700}
+  .depo .quote::before{content:"“"; color:var(--green); font-family:"Sora",sans-serif}
+  .depo .quote::after{content:"”"; color:var(--green); font-family:"Sora",sans-serif}
+  .depo figcaption{display:flex; align-items:center; gap:14px; margin-top:auto}
+  .depo .avatar{width:60px; height:60px; border-radius:50%; flex:none; display:grid; place-items:center;
+    background:linear-gradient(135deg, #0b5fa5, #1db978); color:#fff;
+    font-family:"Sora",sans-serif; font-weight:800; font-size:1.55rem;
+    box-shadow:0 8px 18px rgba(11,95,165,.30)}
+  .depo .avatar img{width:100%; height:100%; border-radius:50%; object-fit:cover; display:block}
+  .depo .who{font-family:"Sora",sans-serif; font-weight:800; font-size:1.12rem; line-height:1.25}
+  .depo .role{color:var(--muted); font-size:.95rem}
+  .depo-exemplo{border-style:dashed; border-width:1.5px; box-shadow:none; background:transparent}
+  .depo-exemplo .avatar{background:linear-gradient(135deg, #1db978, #0b5fa5); box-shadow:none}
+  .depo .exemplo-tag{align-self:flex-start; font-size:.8rem; font-weight:700; color:var(--muted);
+    background:var(--surface-2); border-radius:999px; padding:3px 12px}
+
   .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; counter-reset:step}
   @media (max-width:980px){ .steps{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:560px){ .steps{grid-template-columns:1fr} }
@@ -295,6 +317,7 @@
     </a>
     <nav class="topnav" aria-label="Seções da página">
       <a href="#funcoes">Funções</a>
+      <a href="#depoimentos">Depoimentos</a>
       <a href="#instalar">Como instalar</a>
       <a href="#apoie">Apoie o Tomaê</a>
       <a class="btn btn-app btn-small" href="tomae%20(3).apk" download data-count="app">
@@ -388,7 +411,7 @@
       <div><p class="num">12</p><p class="cap">dietas com referências na Nutrição</p></div>
       <div><p class="num">100%</p><p class="cap">dos dados guardados no seu celular</p></div>
       <div><p class="num">R$ 0</p><p class="cap">grátis, sem cadastro e sem servidor</p></div>
-      <div><p class="num">1.7</p><p class="cap">versão atual para Android</p></div>
+      <div><p class="num">1.8</p><p class="cap">versão atual para Android</p></div>
     </div>
   </div>
 
@@ -516,6 +539,43 @@
     </div>
   </section>
 
+  <!-- ================= DEPOIMENTOS ================= -->
+  <section id="depoimentos" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Depoimentos</h2>
+        <p>Quem já está testando o Tomaê no dia a dia conta como foi.</p>
+      </div>
+      <div class="depo-grid">
+        <!-- Para acrescentar um depoimento novo, copie o bloco <figure class="depo"> abaixo,
+             troque a inicial (ou coloque a foto dentro de .avatar), o nome e a fala. -->
+        <figure class="depo">
+          <blockquote class="quote" style="margin:0">Muito bom! Parabéns 👏😄</blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">M</span>
+            <span>
+              <span class="who">Marta</span><br>
+              <span class="role">Testadora do Tomaê — cadastrou o remédio dela no aplicativo</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <!-- Cartão de exemplo, só para mostrar o visual: substituir pelo próximo depoimento real. -->
+        <figure class="depo depo-exemplo">
+          <span class="exemplo-tag">Exemplo ilustrativo</span>
+          <blockquote class="quote" style="margin:0">Achei incrível o app!</blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">M</span>
+            <span>
+              <span class="who">Mariazinha</span><br>
+              <span class="role">Depoimento de exemplo — aguardando os próximos testadores</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= INSTALAR ================= -->
   <section id="instalar" style="padding-top:0">
     <div class="wrap">
@@ -526,7 +586,7 @@
       <div class="steps">
         <article class="step">
           <h3>Baixe o aplicativo</h3>
-          <p>Toque em <strong>“Baixar o aplicativo”</strong> e aguarde o arquivo <strong>tomae%20(3).apk</strong> terminar de baixar.</p>
+          <p>Toque em <strong>“Baixar o aplicativo”</strong> e aguarde o arquivo <strong>tomae (3).apk</strong> terminar de baixar.</p>
         </article>
         <article class="step">
           <h3>Permita a instalação</h3>
@@ -785,7 +845,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var app = 0, manual = 0, achou = false;
         releases.forEach(function (rel) {
           (rel.assets || []).forEach(function (asset) {
-            if (asset.name === "tomae%20(3).apk") { app += asset.download_count || 0; achou = true; }
+            if (asset.name === "tomae (3).apk") { app += asset.download_count || 0; achou = true; }
             if (asset.name === "mini-manual-tomae.pdf") { manual += asset.download_count || 0; achou = true; }
           });
         });
