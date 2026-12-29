@@ -224,6 +224,11 @@
   @media (max-width:880px){ .pix-grid{grid-template-columns:1fr; padding:32px 24px; text-align:center} }
   .pix-grid h2{font-size:clamp(1.6rem,4vw,2.15rem); font-weight:800}
   .pix-grid .sub{color:var(--muted); margin-top:12px; max-width:52ch}
+  .pix-voluntary{margin-top:20px; max-width:52ch; background:var(--green-soft);
+    border:1.5px solid color-mix(in srgb, var(--green) 45%, transparent);
+    border-radius:16px; padding:18px 22px; font-size:1.02rem}
+  .pix-voluntary strong{color:var(--green)}
+  @media (max-width:880px){ .pix-voluntary{margin-inline:auto; text-align:left} }
   @media (max-width:880px){ .pix-grid .sub{margin-inline:auto} }
   .pix-key{margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; align-items:center}
   @media (max-width:880px){ .pix-key{justify-content:center} }
@@ -592,6 +597,12 @@
             <strong>qualquer valor</strong> pelo Pix — cada contribuição ajuda a manter
             o aplicativo vivo e melhorando.
           </p>
+          <p class="pix-voluntary">
+            <strong>Doação voluntária:</strong> ninguém precisa pagar nada para baixar
+            ou usar o Tomaê — o aplicativo é gratuito para todo mundo. O Pix abaixo é
+            só para quem quiser, por vontade própria, apoiar o desenvolvimento com
+            qualquer valor.
+          </p>
           <div class="pix-key">
             <span class="key" aria-label="Chave Pix, telefone">11 98013-1918</span>
             <button class="btn btn-ghost btn-small" type="button" id="copy-key">
@@ -611,7 +622,7 @@
             <div id="pix-qr" role="img" aria-label="QR Code do Pix para doação ao Tomaê, chave telefone 11 98013-1918, em nome de Sergio Adriano Faria"></div>
           </div>
           <p class="qr-cap">Aponte a câmera do banco para o QR Code
-            <span class="who">Pix em nome de Sergio Adriano Faria · qualquer valor</span>
+            <span class="who">Doação voluntária · Pix em nome de Sergio Adriano Faria · qualquer valor</span>
           </p>
         </div>
       </div>
