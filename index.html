@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Tomaê — Sua saúde organizada, todos os dias. Lembretes de remédios, estoque, SOS, Nutrição, Ciclo Menstrual, Receita, Telefones Úteis e mais. Grátis para Android, com os dados guardados só no seu celular." />
+<link rel="icon" href="data:," />
+<title>Tomaê — Sua saúde organizada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blue:#0b5fa5; --blue-deep:#073d6b; --blue-ink:#062f52;
+    --green:#159a63; --green-bright:#1db978; --green-soft:#e4f6ec;
+    --bg:#f4f9fc; --surface:#ffffff; --surface-2:#eaf3f9;
+    --text:#12293d; --muted:#47617a; --line:#d5e5f0;
+    --warn-bg:#fff6e5; --warn-line:#f0d9a8; --warn-text:#6b4e12;
+    --shadow:0 18px 44px rgba(7,61,107,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --blue:#4da8e8; --blue-deep:#0d2c47; --blue-ink:#dceefb;
+      --green:#2fce8c; --green-bright:#2fce8c; --green-soft:#10301f;
+      --bg:#081826; --surface:#0e2438; --surface-2:#12304a;
+      --text:#eaf4fc; --muted:#a9c4da; --line:#1e405e;
+      --warn-bg:#33270e; --warn-line:#6b551f; --warn-text:#f3d894;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  .audience>*, .features>*, .steps>*, .pix-grid>*, .privacy>*{min-width:0}
+  img, svg{max-width:100%}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size:18px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  h1,h2,h3{font-family:"Sora","Atkinson Hyperlegible",system-ui,sans-serif; line-height:1.15; margin:0}
+  p{margin:0}
+  a{color:var(--blue)}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  :focus-visible{outline:3px solid var(--green-bright); outline-offset:3px; border-radius:6px}
+
+  /* ---------- topo ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex; align-items:center; gap:18px; min-height:64px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text);
+    font-family:"Sora",sans-serif; font-weight:800; font-size:1.35rem; padding:8px 0}
+  .brand svg{width:44px; height:30px; flex:none}
+  .topnav{display:flex; gap:4px; margin-left:auto; align-items:center}
+  .topnav a{color:var(--muted); text-decoration:none; font-weight:700; font-size:.98rem;
+    padding:12px 12px; border-radius:10px; min-height:44px; display:inline-flex; align-items:center}
+  .topnav a:hover{color:var(--blue); background:var(--surface-2)}
+  .topnav .btn{color:#fff; margin-left:8px}
+  .topnav .btn:hover{color:#fff; background:var(--green)}
+  @media (max-width:760px){ .topnav a:not(.btn){display:none} }
+
+  /* ---------- botões ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    min-height:56px; padding:14px 26px; border-radius:16px; border:0; cursor:pointer;
+    font-family:inherit; font-size:1.08rem; font-weight:700; text-decoration:none;
+    transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn svg{width:22px; height:22px; flex:none}
+  .btn-app{background:var(--green); color:#fff; box-shadow:0 10px 24px rgba(21,154,99,.35)}
+  .btn-app:hover{background:#128557; transform:translateY(-2px)}
+  .btn-manual{background:var(--blue); color:#fff; box-shadow:0 10px 24px rgba(11,95,165,.30)}
+  .btn-manual:hover{background:#0a5290; transform:translateY(-2px)}
+  .btn-ghost{background:var(--surface); color:var(--blue); border:2px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--blue)}
+  .btn-small{min-height:48px; padding:10px 18px; font-size:1rem; border-radius:12px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(720px 420px at 88% -10%, color-mix(in srgb, var(--green-bright) 22%, transparent), transparent 65%),
+      radial-gradient(820px 520px at -12% 8%, color-mix(in srgb, var(--blue) 20%, transparent), transparent 65%),
+      var(--bg);
+    padding:56px 0 64px; overflow:hidden;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
+  .hero-grid>*{min-width:0}
+  @media (max-width:880px){ .hero-grid{grid-template-columns:minmax(0,1fr); gap:40px} .hero{padding:40px 0 52px} }
+  .hero-logo{display:flex; align-items:center; flex-wrap:wrap; gap:12px 16px; margin-bottom:18px}
+  @media (max-width:560px){
+    .hero-logo svg{width:78px; height:52px}
+    .hero-logo .name{font-size:2.1rem}
+  }
+  .hero-logo svg{width:104px; height:70px}
+  .hero-logo .name{font-family:"Sora",sans-serif; font-weight:800; font-size:2.6rem; letter-spacing:-.5px}
+  .hero-logo .ver{font-size:.95rem; font-weight:700; color:var(--green);
+    background:var(--green-soft); padding:3px 12px; border-radius:999px; white-space:nowrap}
+  h1{font-size:clamp(2rem, 5.2vw, 3.15rem); font-weight:800; letter-spacing:-.5px; max-width:16ch}
+  h1 .hl{color:var(--green)}
+  .hero-sub{margin-top:18px; font-size:1.16rem; color:var(--muted); max-width:54ch}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:30px}
+  .hero-cta .btn{flex:1 1 230px}
+  .hero-points{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:24px; color:var(--muted); font-weight:700; font-size:.98rem}
+  .hero-points span{display:inline-flex; align-items:center; gap:8px}
+  .hero-points svg{width:20px; height:20px; color:var(--green); flex:none}
+
+  /* celular ilustrativo */
+  .phone-zone{display:flex; justify-content:center}
+  .phone{
+    width:min(320px, 86vw); border-radius:44px; padding:14px;
+    background:linear-gradient(160deg, #123c5f, #07263f);
+    box-shadow:var(--shadow), inset 0 0 0 2px rgba(255,255,255,.14);
+    transform:rotate(2.5deg);
+  }
+  @media (max-width:880px){ .phone{transform:none} }
+  .phone-screen{background:var(--surface); border-radius:34px; overflow:hidden; min-height:540px; display:flex; flex-direction:column}
+  .phone-head{background:linear-gradient(120deg, var(--blue-deep), #0b5fa5); color:#fff; padding:22px 20px 18px}
+  .phone-head .row{display:flex; align-items:center; gap:10px}
+  .phone-head svg{width:52px; height:35px}
+  .phone-head .t{font-family:"Sora",sans-serif; font-weight:800; font-size:1.4rem}
+  .phone-head .s{font-size:.86rem; opacity:.88; margin-top:2px}
+  .phone-body{padding:18px; display:flex; flex-direction:column; gap:12px; flex:1}
+  .next-dose{background:var(--green-soft); border:1.5px solid color-mix(in srgb, var(--green) 45%, transparent);
+    border-radius:16px; padding:14px 16px}
+  .next-dose .lbl{font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--green)}
+  .next-dose .big{font-family:"Sora",sans-serif; font-weight:800; font-size:1.5rem; margin-top:2px}
+  .next-dose .small{color:var(--muted); font-size:.92rem}
+  .dose{display:flex; align-items:center; gap:12px; background:var(--surface-2); border-radius:14px; padding:12px 14px}
+  .dose .check{width:30px; height:30px; border-radius:50%; flex:none; display:grid; place-items:center;
+    border:2.5px solid var(--line); color:#fff; font-size:.95rem; font-weight:700}
+  .dose.done .check{background:var(--green); border-color:var(--green)}
+  .dose .what{font-weight:700; font-size:.98rem; line-height:1.3}
+  .dose .when{color:var(--muted); font-size:.86rem}
+  .dose .time{margin-left:auto; font-family:"Sora",sans-serif; font-weight:700; color:var(--blue); white-space:nowrap}
+  .phone-nav{display:flex; justify-content:space-around; padding:12px 8px 16px; border-top:1px solid var(--line);
+    color:var(--muted); font-size:.72rem; font-weight:700; text-align:center}
+  .phone-nav .on{color:var(--green)}
+
+  /* faixa de números */
+  .strip{background:var(--blue-deep); color:#fff}
+  .strip-in{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:26px 20px; text-align:center}
+  @media (max-width:760px){ .strip-in{grid-template-columns:repeat(2,1fr); gap:20px 12px} }
+  .strip .num{font-family:"Sora",sans-serif; font-weight:800; font-size:1.7rem; color:#7fe3b4}
+  .strip .cap{font-size:.92rem; opacity:.9}
+
+  /* ---------- seções ---------- */
+  section{padding:68px 0}
+  @media (max-width:760px){ section{padding:48px 0} }
+  .sec-head{max-width:720px; margin-bottom:36px}
+  .sec-head h2{font-size:clamp(1.7rem, 4vw, 2.3rem); font-weight:800; letter-spacing:-.4px}
+  .sec-head p{margin-top:12px; color:var(--muted); font-size:1.08rem}
+
+  .audience{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media (max-width:880px){ .audience{grid-template-columns:1fr} }
+  .aud{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
+  .aud h3{font-size:1.18rem; margin-bottom:8px}
+  .aud p{color:var(--muted); font-size:1rem}
+  .aud .tag{display:inline-block; font-size:.82rem; font-weight:700; color:var(--blue);
+    background:var(--surface-2); border-radius:999px; padding:3px 12px; margin-bottom:14px}
+
+  .features{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media (max-width:980px){ .features{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:620px){ .features{grid-template-columns:1fr} }
+  .feat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    transition:transform .15s ease, box-shadow .15s ease}
+  .feat:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
+  .feat .icon{width:52px; height:52px; border-radius:15px; display:grid; place-items:center; margin-bottom:16px}
+  .feat .icon svg{width:27px; height:27px}
+  .feat:nth-child(odd) .icon{background:var(--green-soft); color:var(--green)}
+  .feat:nth-child(even) .icon{background:var(--surface-2); color:var(--blue)}
+  .feat h3{font-size:1.13rem; margin-bottom:7px}
+  .feat p{color:var(--muted); font-size:.99rem}
+
+  .privacy{background:linear-gradient(120deg, var(--blue-deep), #0b5fa5 60%, #128557); color:#fff; border-radius:28px;
+    padding:40px; display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center}
+  @media (max-width:760px){ .privacy{grid-template-columns:1fr; padding:30px 24px} }
+  .privacy .shield{width:92px; height:92px; border-radius:26px; background:rgba(255,255,255,.14);
+    display:grid; place-items:center}
+  .privacy .shield svg{width:48px; height:48px}
+  .privacy h2{font-size:1.65rem; font-weight:800; margin-bottom:10px}
+  .privacy p{opacity:.94; max-width:66ch}
+  .privacy ul{margin:16px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:10px 26px; font-weight:700}
+  .privacy li::before{content:"✓ "; color:#7fe3b4; font-weight:800}
+
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; counter-reset:step}
+  @media (max-width:980px){ .steps{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px; position:relative}
+  .step::before{counter-increment:step; content:counter(step);
+    font-family:"Sora",sans-serif; font-weight:800; font-size:1.05rem; color:#fff;
+    width:40px; height:40px; border-radius:50%; display:grid; place-items:center; margin-bottom:16px;
+    background:var(--green)}
+  .step:nth-child(even)::before{background:var(--blue)}
+  .step h3{font-size:1.1rem; margin-bottom:7px}
+  .step p{color:var(--muted); font-size:.98rem}
+  .tip{margin-top:20px; background:var(--warn-bg); border:1.5px solid var(--warn-line); color:var(--warn-text);
+    border-radius:16px; padding:18px 22px; font-size:1rem}
+  .tip strong{font-weight:700}
+
+  /* download + contador */
+  .download{background:var(--surface); border:1px solid var(--line); border-radius:28px; padding:44px;
+    text-align:center; box-shadow:var(--shadow)}
+  @media (max-width:760px){ .download{padding:32px 22px} }
+  .download h2{font-size:clamp(1.6rem,4vw,2.15rem); font-weight:800}
+  .download .sub{color:var(--muted); margin:12px auto 0; max-width:56ch}
+  .download .cta{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:30px}
+  .download .cta .btn{flex:1 1 260px; max-width:360px}
+  .counter{margin:34px auto 0; max-width:640px; background:var(--surface-2); border-radius:18px; padding:22px}
+  .counter .nums{display:flex; justify-content:center; gap:18px; flex-wrap:wrap}
+  .counter .item{min-width:170px}
+  .counter .n{font-family:"Sora",sans-serif; font-weight:800; font-size:2.3rem; color:var(--blue); line-height:1}
+  .counter .l{color:var(--muted); font-size:.92rem; font-weight:700; margin-top:5px}
+  .counter .note{margin-top:16px; font-size:.86rem; color:var(--muted)}
+
+  /* pix */
+  .pix-grid{display:grid; grid-template-columns:1fr auto; gap:44px; align-items:center;
+    background:var(--surface); border:1px solid var(--line); border-radius:28px; padding:44px}
+  @media (max-width:880px){ .pix-grid{grid-template-columns:1fr; padding:32px 24px; text-align:center} }
+  .pix-grid h2{font-size:clamp(1.6rem,4vw,2.15rem); font-weight:800}
+  .pix-grid .sub{color:var(--muted); margin-top:12px; max-width:52ch}
+  @media (max-width:880px){ .pix-grid .sub{margin-inline:auto} }
+  .pix-key{margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  @media (max-width:880px){ .pix-key{justify-content:center} }
+  .pix-key .key{font-family:"Sora",sans-serif; font-weight:800; font-size:1.45rem; letter-spacing:.5px;
+    background:var(--green-soft); color:var(--text); border:1.5px dashed color-mix(in srgb, var(--green) 55%, transparent);
+    padding:12px 20px; border-radius:14px}
+  .pix-code{margin-top:18px; font-size:.8rem; color:var(--muted); word-break:break-all;
+    background:var(--surface-2); border-radius:12px; padding:14px 16px; text-align:left;
+    font-family:ui-monospace, "SF Mono", Consolas, monospace; line-height:1.5}
+  .pix-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:16px}
+  @media (max-width:880px){ .pix-actions{justify-content:center} }
+  .copy-feedback{font-weight:700; color:var(--green); min-height:1.5em; margin-top:10px; font-size:.98rem}
+  .qr-box{text-align:center}
+  .qr-frame{background:#fff; border:1px solid var(--line); border-radius:22px; padding:20px;
+    display:inline-block; box-shadow:var(--shadow)}
+  .qr-frame svg{display:block; width:min(264px, 72vw); height:auto}
+  .qr-cap{margin-top:14px; color:var(--muted); font-weight:700; font-size:.98rem; max-width:300px; margin-inline:auto}
+  .qr-cap .who{display:block; font-size:.88rem; font-weight:400; margin-top:3px}
+
+  .health-note{background:var(--warn-bg); border:1.5px solid var(--warn-line); color:var(--warn-text);
+    border-radius:18px; padding:24px 28px; display:grid; gap:10px; font-size:1.02rem}
+  .health-note .emg{font-family:"Sora",sans-serif; font-weight:800; font-size:1.2rem}
+  .health-note .emg a{color:inherit}
+
+  footer{border-top:1px solid var(--line); padding:36px 0 48px; color:var(--muted); text-align:center}
+  footer .fbrand{display:flex; align-items:center; justify-content:center; gap:10px;
+    font-family:"Sora",sans-serif; font-weight:800; color:var(--text); font-size:1.2rem; margin-bottom:8px}
+  footer .fbrand svg{width:46px; height:31px}
+  footer .sig{font-weight:700; color:var(--text)}
+  footer p{font-size:.95rem; margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- cápsula do Tomaê (reutilizada) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="capsule" viewBox="0 0 120 80">
+      <g transform="rotate(-24 60 40)">
+        <rect x="10" y="16" width="100" height="48" rx="24" fill="#ffffff" stroke="#0b5fa5" stroke-width="4"/>
+        <path d="M60 16 h26 a24 24 0 0 1 0 48 H60 z" fill="#1db978"/>
+        <path d="M38 28 v24 M26 40 h24" stroke="#0b5fa5" stroke-width="9" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6 9 17l-5-5"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#inicio" aria-label="Tomaê — voltar ao início">
+      <svg aria-hidden="true"><use href="#capsule"/></svg> Tomaê
+    </a>
+    <nav class="topnav" aria-label="Seções da página">
+      <a href="#funcoes">Funções</a>
+      <a href="#instalar">Como instalar</a>
+      <a href="#apoie">Apoie o Tomaê</a>
+      <a class="btn btn-app btn-small" href="tomae.apk" download data-count="app">
+        <svg aria-hidden="true"><use href="#i-download"/></svg> Baixar o aplicativo
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-logo">
+          <svg aria-hidden="true"><use href="#capsule"/></svg>
+          <span class="name">Tomaê</span>
+          <span class="ver">versão 1.7 · Android</span>
+        </div>
+        <h1>Sua saúde organizada, <span class="hl">todos os dias.</span></h1>
+        <p class="hero-sub">
+          O Tomaê lembra você de tomar cada remédio na hora certa, avisa quando o
+          estoque está acabando e reúne consultas, exames, alimentação e telefones
+          importantes num só lugar — direto no seu celular, sem complicação e sem custo.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-app" href="tomae.apk" download data-count="app">
+            <svg aria-hidden="true"><use href="#i-download"/></svg> Baixar o aplicativo
+          </a>
+          <a class="btn btn-manual" href="manual-tomae.pdf" download data-count="manual">
+            <svg aria-hidden="true"><use href="#i-book"/></svg> Baixar o manual
+          </a>
+        </div>
+        <div class="hero-points">
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg> Grátis</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg> Sem cadastro</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg> Dados só no seu celular</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg> Letras grandes e fácil de usar</span>
+        </div>
+      </div>
+
+      <div class="phone-zone" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">
+              <div class="row">
+                <svg><use href="#capsule"/></svg>
+                <span class="t">Tomaê</span>
+              </div>
+              <p class="s">Sua saúde organizada, todos os dias.</p>
+            </div>
+            <div class="phone-body">
+              <div class="next-dose">
+                <p class="lbl">Próxima dose</p>
+                <p class="big">14:00</p>
+                <p class="small">Remédio da tarde · 1 comprimido</p>
+              </div>
+              <div class="dose done">
+                <span class="check">✓</span>
+                <span><span class="what">Remédio da manhã</span><br><span class="when">tomado</span></span>
+                <span class="time">08:00</span>
+              </div>
+              <div class="dose">
+                <span class="check"></span>
+                <span><span class="what">Remédio da tarde</span><br><span class="when">1 comprimido</span></span>
+                <span class="time">14:00</span>
+              </div>
+              <div class="dose">
+                <span class="check"></span>
+                <span><span class="what">Remédio da noite</span><br><span class="when">antes de dormir</span></span>
+                <span class="time">22:00</span>
+              </div>
+              <div class="dose">
+                <span class="check"></span>
+                <span><span class="what">Consulta marcada</span><br><span class="when">levar os exames</span></span>
+                <span class="time">amanhã</span>
+              </div>
+            </div>
+            <div class="phone-nav">
+              <span class="on">Hoje</span><span>Remédios</span><span>Saúde</span><span>Mais</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap strip-in">
+      <div><p class="num">12</p><p class="cap">dietas com referências na Nutrição</p></div>
+      <div><p class="num">100%</p><p class="cap">dos dados guardados no seu celular</p></div>
+      <div><p class="num">R$ 0</p><p class="cap">grátis, sem cadastro e sem servidor</p></div>
+      <div><p class="num">1.7</p><p class="cap">versão atual para Android</p></div>
+    </div>
+  </div>
+
+  <!-- ================= PARA QUEM ================= -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Para quem é o Tomaê?</h2>
+        <p>Para quem não pode esquecer um horário — e para quem cuida de alguém que também não pode.</p>
+      </div>
+      <div class="audience">
+        <article class="aud">
+          <span class="tag">Uso contínuo</span>
+          <h3>Quem toma remédio todo dia</h3>
+          <p>Tratamento contínuo, vários horários, várias caixas. O Tomaê avisa na hora certa, registra o que já foi tomado e mostra o que ainda falta no dia.</p>
+        </article>
+        <article class="aud">
+          <span class="tag">Família</span>
+          <h3>Quem cuida de um familiar</h3>
+          <p>Pai, mãe, esposo, esposa: cadastre os remédios e consultas de quem você cuida e tenha tudo organizado num só aparelho, sem depender de papelzinho na geladeira.</p>
+        </article>
+        <article class="aud">
+          <span class="tag">Rotina de saúde</span>
+          <h3>Quem quer a saúde em ordem</h3>
+          <p>Consultas, exames, receitas, alimentação e telefones úteis reunidos, com relatório pronto para mostrar ao médico na próxima visita.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FUNÇÕES ================= -->
+  <section id="funcoes" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>O que o Tomaê faz por você</h2>
+        <p>Cada função foi pensada para o dia a dia real de quem convive com remédios e cuidados de saúde.</p>
+      </div>
+      <div class="features">
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+          <h3>Aviso na hora certa</h3>
+          <p>Notificação no horário de cada dose, mesmo com o aplicativo fechado. Se o celular estava desligado, o aviso da dose atrasada aparece ao religar.</p>
+        </article>
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></div>
+          <h3>Estoque acabando</h3>
+          <p>Você informa quantos comprimidos tem e o Tomaê desconta a cada dose, avisando antes de acabar — tempo de comprar sem interromper o tratamento.</p>
+        </article>
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.2 4.2M14.9 14.9l4.2 4.2M19.1 4.9l-4.2 4.2M9.1 14.9l-4.2 4.2"/></svg></div>
+          <h3>Remédio SOS</h3>
+          <p>Para o remédio “se necessário”: registre a tomada avulsa, o intervalo mínimo entre doses e receba lembrete perguntando se a dor continua.</p>
+        </article>
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5-2 8-6.5 8-12V5l-8-3-8 3v5c0 5.5 3 10 8 12z" opacity="0"/><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-9 3.5-.7 7 0 8 0 0 1 .5 5-1 8.5C17.3 16.5 14 20 11 20z"/><path d="M4 21c4-6 8-10 12-12"/></svg></div>
+          <h3>Nutrição com 12 dietas</h3>
+          <p>Doze dietas explicadas — incluindo renal, perda de peso e ganho de massa magra — com referências, horários de refeição e lembretes de alimentação.</p>
+        </article>
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M12 18.5s-2.6-1.7-2.6-3.4c0-1 .8-1.8 1.7-1.8.4 0 .7.2.9.4.2-.2.5-.4.9-.4.9 0 1.7.8 1.7 1.8 0 1.7-2.6 3.4-2.6 3.4z"/></svg></div>
+          <h3>Ciclo Menstrual</h3>
+          <p>Função que só a usuária ativa: acompanha o ciclo, o anticoncepcional, a próxima menstruação estimada e os períodos fértil e infértil, com avisos.</p>
+        </article>
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><rect x="8" y="13" width="3.5" height="3.5"/><path d="M15.5 13H16M15.5 16.5H16M8 20v-.01"/></svg></div>
+          <h3>Receita com QR Code</h3>
+          <p>Fotografe a receita, leia o QR Code quando ela tiver um e guarde a cópia em PDF no aplicativo, pronta para mostrar na farmácia.</p>
+        </article>
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2z"/></svg></div>
+          <h3>Telefones Úteis</h3>
+          <p>SAMU, Bombeiros, Polícia Militar e Defesa Civil a um toque, além dos hospitais perto de você e o telefone do seu convênio cadastrado.</p>
+        </article>
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div>
+          <h3>Consultas e exames</h3>
+          <p>Agende consultas e exames com lembrete antecipado e anote o que levar — resultado, receita, documento — para não esquecer nada no dia.</p>
+        </article>
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+          <h3>Relatório para o médico</h3>
+          <p>Um resumo organizado dos seus remédios, horários e registros para mostrar ou enviar ao médico — a consulta rende muito mais.</p>
+        </article>
+
+        <article class="feat">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M4 9.5c2.7.8 5.3 1.2 8 1.2s5.3-.4 8-1.2"/><path d="M12 11v4l3 6"/><path d="m12 15-3 6"/></svg></div>
+          <h3>Acessibilidade</h3>
+          <p>Letras grandes, botões amplos, contraste forte e linguagem simples. Feito para ser usado sem esforço, em qualquer idade.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRIVACIDADE ================= -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="privacy">
+        <div class="shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5-2 8-6.5 8-12V5l-8-3-8 3v5c0 5.5 3 10 8 12z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+        </div>
+        <div>
+          <h2>Seus dados ficam no seu celular</h2>
+          <p>
+            O Tomaê não tem servidor e não pede cadastro: remédios, horários, ciclo,
+            receitas e telefones são guardados somente no seu aparelho. Nada é enviado
+            para a internet — sua saúde é assunto seu.
+          </p>
+          <ul>
+            <li>Sem servidor</li>
+            <li>Sem cadastro</li>
+            <li>Funciona sem internet</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSTALAR ================= -->
+  <section id="instalar" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Como instalar</h2>
+        <p>O Tomaê é distribuído direto por esta página, em arquivo APK para Android. São quatro passos rápidos:</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>Baixe o aplicativo</h3>
+          <p>Toque em <strong>“Baixar o aplicativo”</strong> e aguarde o arquivo <strong>tomae.apk</strong> terminar de baixar.</p>
+        </article>
+        <article class="step">
+          <h3>Permita a instalação</h3>
+          <p>Ao abrir o arquivo, o Android pode pedir permissão para <strong>instalar aplicativos de fora da loja</strong>. Toque em permitir — é só para este arquivo.</p>
+        </article>
+        <article class="step">
+          <h3>Abra e permita os avisos</h3>
+          <p>Abra o Tomaê e permita as <strong>notificações</strong>. É isso que faz o aviso chegar na hora da dose, mesmo com o aplicativo fechado.</p>
+        </article>
+        <article class="step">
+          <h3>Cadastre seus remédios</h3>
+          <p>Informe nome, horário e quantidade de cada remédio. O manual completo, com a foto de cada tela, explica tudo passo a passo.</p>
+        </article>
+      </div>
+      <p class="tip">
+        <strong>Recebeu o link pelo WhatsApp e não baixou?</strong> Toque nos três pontinhos
+        no canto da conversa e escolha <strong>“Abrir no navegador”</strong>, ou copie o link e
+        cole no Chrome. Dentro do WhatsApp, o download de aplicativo costuma travar.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD + CONTADOR ================= -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="download">
+        <h2>Baixe agora, é grátis</h2>
+        <p class="sub">Aplicativo para Android (versão 1.7) e manual completo em PDF, com a foto de cada tela e a explicação de todas as funções.</p>
+        <div class="cta">
+          <a class="btn btn-app" href="tomae.apk" download data-count="app">
+            <svg aria-hidden="true"><use href="#i-download"/></svg> Baixar o aplicativo
+          </a>
+          <a class="btn btn-manual" href="manual-tomae.pdf" download data-count="manual">
+            <svg aria-hidden="true"><use href="#i-book"/></svg> Baixar o manual
+          </a>
+        </div>
+
+        <div class="counter" aria-live="polite">
+          <div class="nums">
+            <div class="item">
+              <p class="n" id="count-app">0</p>
+              <p class="l">cliques para baixar o aplicativo</p>
+            </div>
+            <div class="item">
+              <p class="n" id="count-manual">0</p>
+              <p class="l">cliques para baixar o manual</p>
+            </div>
+          </div>
+          <p class="note" id="counter-note">
+            Esta é uma página estática, sem servidor: o contador acima registra os cliques
+            feitos neste aparelho e neste navegador. A contagem real de downloads de todas
+            as pessoas aparece nas estatísticas da Release do GitHub, onde o arquivo fica publicado.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PIX ================= -->
+  <section id="apoie" style="padding-top:0">
+    <div class="wrap">
+      <div class="pix-grid">
+        <div>
+          <h2>Apoie o Tomaê</h2>
+          <p class="sub">
+            O Tomaê é gratuito e vai continuar gratuito. Se ele ajuda você ou alguém da
+            sua família e você quiser retribuir, pode fazer uma doação de
+            <strong>qualquer valor</strong> pelo Pix — cada contribuição ajuda a manter
+            o aplicativo vivo e melhorando.
+          </p>
+          <div class="pix-key">
+            <span class="key" aria-label="Chave Pix, telefone">11 98013-1918</span>
+            <button class="btn btn-ghost btn-small" type="button" id="copy-key">
+              <svg aria-hidden="true"><use href="#i-copy"/></svg> Copiar a chave
+            </button>
+          </div>
+          <p class="pix-code" id="pix-code-text">00020101021126360014br.gov.bcb.pix0114+55119801319185204000053039865802BR5920SERGIO ADRIANO FARIA6009SAO PAULO62070503***6304657D</p>
+          <div class="pix-actions">
+            <button class="btn btn-app btn-small" type="button" id="copy-code">
+              <svg aria-hidden="true"><use href="#i-copy"/></svg> Copiar o código Pix
+            </button>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="qr-box">
+          <div class="qr-frame">
+            <div id="pix-qr" role="img" aria-label="QR Code do Pix para doação ao Tomaê, chave telefone 11 98013-1918, em nome de Sergio Adriano Faria"></div>
+          </div>
+          <p class="qr-cap">Aponte a câmera do banco para o QR Code
+            <span class="who">Pix em nome de Sergio Adriano Faria · qualquer valor</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AVISOS ================= -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="health-note">
+        <p><strong>Importante:</strong> o Tomaê é uma ferramenta de organização e lembrete.
+        Ele não substitui médico, farmacêutico, nutricionista nem qualquer profissional de
+        saúde, não faz diagnóstico e não altera doses ou tratamentos. Em caso de dúvida
+        sobre um remédio, fale com quem receitou.</p>
+        <p class="emg">Emergência? Ligue <a href="tel:192">192</a> (SAMU) — ou <a href="tel:193">193</a> (Bombeiros).</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fbrand"><svg aria-hidden="true"><use href="#capsule"/></svg> Tomaê</p>
+    <p>Sua saúde organizada, todos os dias.</p>
+    <p class="sig">Desenvolvido por Ginho's Software 1999–2026</p>
+  </div>
+</footer>
+
+<script>
+/* Biblioteca de QR Code embutida na página (qrcode-generator 1.4.4, licença MIT,
+   de Kazuhiko Arase) — o QR do Pix é gerado aqui mesmo, sem nenhum serviço externo. */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+//# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
+</script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- QR Code do Pix ---------- */
+  var PIX_COPIA_E_COLA =
+    "00020101021126360014br.gov.bcb.pix0114+55119801319185204000053039865802BR5920SERGIO ADRIANO FARIA6009SAO PAULO62070503***6304657D";
+  var PIX_CHAVE = "1198013-1918";
+
+  function desenharQr() {
+    var alvo = document.getElementById("pix-qr");
+    if (!alvo || typeof qrcode !== "function") return;
+    var qr = qrcode(0, "M");           /* 0 = tamanho automático */
+    qr.addData(PIX_COPIA_E_COLA, "Byte");
+    qr.make();
+    var n = qr.getModuleCount();
+    var margem = 4;                    /* zona de silêncio exigida para leitura */
+    var total = n + margem * 2;
+    var d = "";
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        if (qr.isDark(y, x)) {
+          d += "M" + (x + margem) + " " + (y + margem) + "h1v1h-1z";
+        }
+      }
+    }
+    alvo.innerHTML =
+      '<svg viewBox="0 0 ' + total + " " + total + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<rect width="' + total + '" height="' + total + '" fill="#ffffff"/>' +
+      '<path d="' + d + '" fill="#0a2438"/></svg>';
+  }
+  desenharQr();
+
+  /* ---------- Copiar chave / código Pix ---------- */
+  var feedback = document.getElementById("copy-feedback");
+  function copiar(texto, mensagem) {
+    function ok() { if (feedback) feedback.textContent = mensagem; }
+    function falhou() {
+      if (feedback) feedback.textContent = "Não consegui copiar automaticamente — selecione o texto acima e copie manualmente.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(ok, function () { copiarAntigo(texto, ok, falhou); });
+    } else {
+      copiarAntigo(texto, ok, falhou);
+    }
+  }
+  function copiarAntigo(texto, ok, falhou) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var feito = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (feito) ok(); else falhou();
+    } catch (e) { falhou(); }
+  }
+  var btnChave = document.getElementById("copy-key");
+  var btnCodigo = document.getElementById("copy-code");
+  if (btnChave) btnChave.addEventListener("click", function () {
+    copiar(PIX_CHAVE, "Chave Pix copiada: " + PIX_CHAVE);
+  });
+  if (btnCodigo) btnCodigo.addEventListener("click", function () {
+    copiar(PIX_COPIA_E_COLA, "Código Pix copiado — cole no aplicativo do seu banco.");
+  });
+
+  /* ---------- Contador de cliques de download ----------
+     Página estática, sem servidor: os cliques são contados e guardados
+     neste aparelho/navegador (localStorage). Quando a página estiver
+     publicada no GitHub Pages com o APK numa Release do repositório,
+     a função abaixo busca a contagem real de downloads da Release
+     (download_count de cada arquivo) e mostra esses números. */
+  var CHAVES = { app: "tomae_cliques_app", manual: "tomae_cliques_manual" };
+  var contagens = { app: 0, manual: 0 };
+
+  function lerLocal() {
+    try {
+      contagens.app = parseInt(window.localStorage.getItem(CHAVES.app), 10) || 0;
+      contagens.manual = parseInt(window.localStorage.getItem(CHAVES.manual), 10) || 0;
+    } catch (e) { /* navegador sem armazenamento: conta só nesta visita */ }
+  }
+  function gravarLocal() {
+    try {
+      window.localStorage.setItem(CHAVES.app, String(contagens.app));
+      window.localStorage.setItem(CHAVES.manual, String(contagens.manual));
+    } catch (e) { /* idem */ }
+  }
+  function mostrar() {
+    var a = document.getElementById("count-app");
+    var m = document.getElementById("count-manual");
+    if (a) a.textContent = contagens.app.toLocaleString("pt-BR");
+    if (m) m.textContent = contagens.manual.toLocaleString("pt-BR");
+  }
+
+  lerLocal();
+  mostrar();
+
+  var botoes = document.querySelectorAll("[data-count]");
+  for (var i = 0; i < botoes.length; i++) {
+    botoes[i].addEventListener("click", function () {
+      var qual = this.getAttribute("data-count");
+      if (qual === "app" || qual === "manual") {
+        contagens[qual] += 1;
+        gravarLocal();
+        mostrar();
+      }
+    });
+  }
+
+  /* Contagem real via GitHub Releases (só quando hospedado no GitHub Pages).
+     O dono do repositório vem do endereço (usuario.github.io) e o nome do
+     repositório do primeiro trecho do caminho — ex.: sergiodeveloper12.github.io/tomae */
+  function buscarDownloadsGitHub() {
+    var host = window.location.hostname;
+    if (!/\.github\.io$/.test(host) || typeof fetch !== "function") return;
+    var dono = host.split(".")[0];
+    var partes = window.location.pathname.split("/").filter(function (p) { return p; });
+    var repo = partes.length ? partes[0] : dono + ".github.io";
+    fetch("https://api.github.com/repos/" + dono + "/" + repo + "/releases")
+      .then(function (r) { if (!r.ok) throw new Error("sem release"); return r.json(); })
+      .then(function (releases) {
+        var app = 0, manual = 0, achou = false;
+        releases.forEach(function (rel) {
+          (rel.assets || []).forEach(function (asset) {
+            if (asset.name === "tomae.apk") { app += asset.download_count || 0; achou = true; }
+            if (asset.name === "manual-tomae.pdf") { manual += asset.download_count || 0; achou = true; }
+          });
+        });
+        if (!achou) return;
+        contagens.app = app;
+        contagens.manual = manual;
+        mostrar();
+        var nota = document.getElementById("counter-note");
+        if (nota) {
+          nota.textContent =
+            "Contagem real de downloads de todas as pessoas, vinda das estatísticas " +
+            "da Release do GitHub onde o Tomaê fica publicado.";
+        }
+      })
+      .catch(function () { /* sem Release ainda: fica o contador local */ });
+  }
+  buscarDownloadsGitHub();
+})();
+</script>
+</body>
+</html>
