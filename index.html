@@ -177,6 +177,19 @@
   .feat h3{font-size:1.13rem; margin-bottom:7px}
   .feat p{color:var(--muted); font-size:.99rem}
 
+
+  /* últimas atualizações */
+  .updates{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media (max-width:980px){ .updates{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:620px){ .updates{grid-template-columns:1fr} }
+  .update{background:linear-gradient(160deg, var(--surface), var(--surface-2));
+    border:1px solid var(--line); border-radius:var(--radius); padding:26px}
+  .update .new{display:inline-block; font-size:.8rem; font-weight:800; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--green); background:var(--green-soft);
+    border-radius:999px; padding:3px 12px; margin-bottom:14px}
+  .update h3{font-size:1.18rem; margin-bottom:8px}
+  .update p{color:var(--muted); font-size:1rem}
+
   .privacy{background:linear-gradient(120deg, var(--blue-deep), #0b5fa5 60%, #128557); color:#fff; border-radius:28px;
     padding:40px; display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center}
   @media (max-width:760px){ .privacy{grid-template-columns:1fr; padding:30px 24px} }
@@ -322,6 +335,7 @@
       <svg aria-hidden="true"><use href="#capsule"/></svg> Tomaê
     </a>
     <nav class="topnav" aria-label="Seções da página">
+      <a href="#novidades">Novidades</a>
       <a href="#funcoes">Funções</a>
       <a href="#instalar">Como instalar</a>
       <a href="#apoie">Apoie o Tomaê</a>
@@ -420,6 +434,48 @@
       <div><p class="num">2.1</p><p class="cap">versão atual para Android</p></div>
     </div>
   </div>
+
+  <!-- ================= ÚLTIMAS ATUALIZAÇÕES ================= -->
+  <section id="novidades">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Novidades da versão 2.1</h2>
+        <p>O Tomaê ficou ainda mais presente na sua rotina: mais cuidado na hora certa, mais praticidade perto de você e seus documentos de saúde sempre à mão.</p>
+      </div>
+      <div class="updates">
+        <article class="update">
+          <span class="new">Novo</span>
+          <h3>O celular toca na hora do remédio</h3>
+          <p>Na hora da dose, o aviso aparece na tela e, se você quiser, o celular toca igual despertador — mesmo com o aplicativo fechado. E se o aparelho estava desligado, o lembrete aparece quando ele volta a ligar.</p>
+        </article>
+        <article class="update">
+          <span class="new">Novo</span>
+          <h3>Farmácias, hospitais e dentistas perto de você</h3>
+          <p>Encontre os lugares de saúde mais próximos, veja a distância e fale com eles por ligação ou WhatsApp, sem precisar procurar número por aí.</p>
+        </article>
+        <article class="update">
+          <span class="new">Novo</span>
+          <h3>Suas carteirinhas sempre com você</h3>
+          <p>Carteira de vacinação, receita e carteirinha do convênio guardadas no celular, prontas para mostrar quando precisar — e também para gerar PDF e imprimir.</p>
+        </article>
+        <article class="update">
+          <span class="new">Novo</span>
+          <h3>Consulta com dentista sem esquecer</h3>
+          <p>Suas consultas e exames, inclusive com o dentista, ficam organizados com lembrete antes e no dia, para você chegar tranquilo e na hora.</p>
+        </article>
+        <article class="update">
+          <span class="new">Novo</span>
+          <h3>Seu convênio mais perto</h3>
+          <p>A carteirinha da SulAmérica Saúde fica guardada no Tomaê, com acesso rápido ao aplicativo oficial do convênio quando você precisar.</p>
+        </article>
+        <article class="update">
+          <span class="new">Novo</span>
+          <h3>Lembretes para toda a rotina</h3>
+          <p>Remédios, água, ciclo menstrual e consultas com avisos pensados para acompanhar o seu dia — para cuidar da saúde sem depender da memória.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= PARA QUEM ================= -->
   <section>
@@ -580,7 +636,7 @@
         </article>
         <article class="step">
           <h3>Cadastre seus remédios</h3>
-          <p>Informe nome, horário e quantidade de cada remédio. O manual completo, com a foto de cada tela, explica tudo passo a passo.</p>
+          <p>Informe nome, horário e quantidade de cada remédio. O manual em PDF ajuda você nos primeiros passos.</p>
         </article>
       </div>
       <p class="tip">
@@ -596,7 +652,7 @@
     <div class="wrap">
       <div class="download">
         <h2>Baixe agora, é grátis</h2>
-        <p class="sub">Aplicativo para Android (versão 2.1) e manual completo em PDF, com a foto de cada tela e a explicação de todas as funções. Novidades: pop-up e alarme fácil, farmácias, hospitais e dentistas perto de você, carteira virtual de vacina, receita virtual, carteirinha do convênio SulAmérica e Gerar PDF/Imprimir do que você escaneou.</p>
+        <p class="sub">Aplicativo para Android (versão 2.1), gratuito e sem cadastro, para cuidar dos seus remédios e da sua saúde todos os dias. Baixe também o manual em PDF para conhecer o Tomaê com calma.</p>
         <div class="cta">
           <a class="btn btn-app" href="tomae%20(3).apk" download data-count="app">
             <svg aria-hidden="true"><use href="#i-download"/></svg> Baixar o aplicativo
