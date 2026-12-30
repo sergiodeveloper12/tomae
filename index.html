@@ -313,8 +313,18 @@
     padding:12px 18px; border-radius:999px; border:1px solid rgba(47,206,140,.45);
     box-shadow:0 10px 24px rgba(10,31,61,.28); transition:transform .15s ease}
   .hero-teaser:hover{transform:translateY(-2px)}
-  .hero-teaser .soon{background:#10b981; color:#04241a; font-size:.76rem; font-weight:800;
-    letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px}
+  /* bolinha dourada "Em breve" (selo/estalo) */
+  .soon-ball{position:relative; flex:none; display:grid; place-items:center; text-align:center;
+    border-radius:50%; color:#5c3d05; font-family:"Sora",sans-serif; font-weight:800;
+    text-transform:uppercase; line-height:1.12;
+    background:radial-gradient(circle at 32% 28%, #fff3c4 0%, #ffe27a 26%, #f5c542 55%, #d99a16 82%, #b87e0a 100%);
+    box-shadow:0 14px 30px rgba(217,154,22,.45), inset 0 -6px 14px rgba(146,94,4,.45),
+      inset 0 4px 10px rgba(255,255,255,.75);
+    transform:rotate(-12deg)}
+  .soon-ball::after{content:""; position:absolute; inset:7px; border-radius:50%;
+    border:2px dashed rgba(92,61,5,.55); pointer-events:none}
+  .hero-teaser .soon-ball{width:56px; height:56px; font-size:.66rem; letter-spacing:.05em;
+    margin:-10px 0 -10px -8px}
   .hero-teaser .arr{color:#2fce8c; font-weight:800}
 
   /* ---------- em breve: Granaê ---------- */
@@ -322,13 +332,17 @@
       radial-gradient(640px 380px at 92% -12%, rgba(16,185,129,.34), transparent 65%),
       radial-gradient(760px 460px at -10% 110%, rgba(11,95,165,.38), transparent 65%),
       linear-gradient(135deg, #081a33, #0a1f3d 55%, #0d2c47);
-    color:#eaf4fc; border-radius:32px; padding:52px 48px;
+    color:#eaf4fc; border-radius:32px; padding:52px 48px; position:relative;
     box-shadow:0 24px 54px rgba(8,26,51,.38); overflow:hidden}
   @media (max-width:760px){ .granae{padding:36px 24px; border-radius:26px} }
-  .granae .soon{display:inline-block; background:#10b981; color:#04241a; font-size:.82rem;
-    font-weight:800; letter-spacing:.12em; text-transform:uppercase;
-    padding:5px 14px; border-radius:999px; margin-bottom:20px}
-  .granae-head{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+  .granae .soon-ball{position:absolute; top:26px; right:30px; z-index:2;
+    width:112px; height:112px; font-size:.98rem; letter-spacing:.08em; padding:14px}
+  @media (max-width:760px){
+    .granae .soon-ball{width:86px; height:86px; font-size:.78rem; top:18px; right:18px; padding:10px}
+  }
+  .granae-head{display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    max-width:calc(100% - 128px)}
+  @media (max-width:760px){ .granae-head{max-width:calc(100% - 92px)} }
   .granae-logo{width:76px; height:76px; border-radius:22px; flex:none; display:grid; place-items:center;
     background:linear-gradient(145deg, #10b981, #0b8a63); box-shadow:0 14px 30px rgba(16,185,129,.4)}
   .granae-logo svg{width:42px; height:42px}
@@ -433,7 +447,7 @@
           <span><svg aria-hidden="true"><use href="#i-check"/></svg> Letras grandes e fácil de usar</span>
         </div>
         <a class="hero-teaser" href="#em-breve">
-          <span class="soon">Em breve</span>
+          <span class="soon-ball">Em<br>breve</span>
           Granaê — sua família no controle das finanças
           <span class="arr" aria-hidden="true">→</span>
         </a>
@@ -740,7 +754,7 @@
   <section id="em-breve" style="padding-top:0">
     <div class="wrap">
       <div class="granae">
-        <span class="soon">Em breve</span>
+        <span class="soon-ball">Em<br>breve</span>
         <div class="granae-head">
           <div class="granae-logo" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
