@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Tomaê Saúde e Nutrição 2.4 — Sua saúde organizada, todos os dias. Alarme que toca igual despertador, jejum intermitente com informações referenciadas, farmácias, hospitais e dentistas perto de você, carteirinhas com PDF e impressão. Grátis para Android." />
+<meta name="description" content="Tomaê Saúde e Nutrição 2.4 — Sua saúde organizada, todos os dias. Alarme que toca igual despertador, jejum intermitente com informações referenciadas, farmácias, hospitais e dentistas perto de você, carteirinhas com PDF e impressão. Grátis para Android. E em breve, Granaê: as finanças da família no controle." />
 
 <title>Tomaê Saúde e Nutrição — Sua saúde organizada</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -297,6 +297,58 @@
   footer .fbrand svg{width:46px; height:31px}
   footer .sig{font-weight:700; color:var(--text)}
   footer p{font-size:.95rem; margin-top:4px}
+  footer .family{margin-top:16px; font-weight:700; color:var(--text)}
+
+  /* ---------- reformulação: hierarquia e respiro ---------- */
+  .eyebrow{display:inline-block; font-size:.82rem; font-weight:800; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--green); margin-bottom:12px}
+  .eyebrow::before{content:""; display:inline-block; width:26px; height:3px; border-radius:2px;
+    background:var(--green-bright); vertical-align:middle; margin-right:10px}
+  .band{background:color-mix(in srgb, var(--surface-2) 55%, var(--bg));
+    border-block:1px solid var(--line)}
+  .aud, .update{transition:transform .15s ease, box-shadow .15s ease}
+  .aud:hover, .update:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
+  .hero-teaser{margin-top:26px; display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;
+    background:#0a1f3d; color:#eaf4fc; text-decoration:none; font-weight:700; font-size:.98rem;
+    padding:12px 18px; border-radius:999px; border:1px solid rgba(47,206,140,.45);
+    box-shadow:0 10px 24px rgba(10,31,61,.28); transition:transform .15s ease}
+  .hero-teaser:hover{transform:translateY(-2px)}
+  .hero-teaser .soon{background:#10b981; color:#04241a; font-size:.76rem; font-weight:800;
+    letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px}
+  .hero-teaser .arr{color:#2fce8c; font-weight:800}
+
+  /* ---------- em breve: Granaê ---------- */
+  .granae{background:
+      radial-gradient(640px 380px at 92% -12%, rgba(16,185,129,.34), transparent 65%),
+      radial-gradient(760px 460px at -10% 110%, rgba(11,95,165,.38), transparent 65%),
+      linear-gradient(135deg, #081a33, #0a1f3d 55%, #0d2c47);
+    color:#eaf4fc; border-radius:32px; padding:52px 48px;
+    box-shadow:0 24px 54px rgba(8,26,51,.38); overflow:hidden}
+  @media (max-width:760px){ .granae{padding:36px 24px; border-radius:26px} }
+  .granae .soon{display:inline-block; background:#10b981; color:#04241a; font-size:.82rem;
+    font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    padding:5px 14px; border-radius:999px; margin-bottom:20px}
+  .granae-head{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+  .granae-logo{width:76px; height:76px; border-radius:22px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(145deg, #10b981, #0b8a63); box-shadow:0 14px 30px rgba(16,185,129,.4)}
+  .granae-logo svg{width:42px; height:42px}
+  .granae h2{font-size:clamp(2.2rem, 5.5vw, 3.2rem); font-weight:800; letter-spacing:-.5px; color:#fff}
+  .granae .slogan{font-family:"Sora",sans-serif; font-weight:700; font-size:1.22rem; color:#7fe3b4; margin-top:2px}
+  .granae .lead{margin-top:22px; font-size:1.13rem; line-height:1.6; color:#cfe3f2; max-width:68ch}
+  .granae-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px}
+  @media (max-width:980px){ .granae-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:620px){ .granae-grid{grid-template-columns:1fr} }
+  .granae-card{background:rgba(255,255,255,.06); border:1px solid rgba(127,227,180,.28);
+    border-radius:18px; padding:22px}
+  .granae-card h3{font-size:1.08rem; color:#fff; margin-bottom:6px}
+  .granae-card p{color:#b9d2e6; font-size:.98rem}
+  .granae-card .gicon{width:44px; height:44px; border-radius:13px; display:grid; place-items:center;
+    background:rgba(16,185,129,.18); color:#2fce8c; margin-bottom:14px}
+  .granae-card .gicon svg{width:24px; height:24px}
+  .granae-foot{margin-top:32px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center;
+    color:#cfe3f2; font-weight:700}
+  .granae-foot .pill{border:1.5px dashed rgba(127,227,180,.55); color:#7fe3b4;
+    padding:8px 16px; border-radius:999px; font-size:.95rem}
 </style>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 </head>
@@ -338,6 +390,7 @@
     <nav class="topnav" aria-label="Seções da página">
       <a href="#novidades">Novidades</a>
       <a href="#funcoes">Funções</a>
+      <a href="#em-breve">Em breve</a>
       <a href="#instalar">Como instalar</a>
       <a href="#apoie">Apoie o Tomaê</a>
       <a class="btn btn-app btn-small" href="tomae%20(8).apk" download data-count="app">
@@ -379,6 +432,11 @@
           <span><svg aria-hidden="true"><use href="#i-check"/></svg> Dados só no seu celular</span>
           <span><svg aria-hidden="true"><use href="#i-check"/></svg> Letras grandes e fácil de usar</span>
         </div>
+        <a class="hero-teaser" href="#em-breve">
+          <span class="soon">Em breve</span>
+          Granaê — sua família no controle das finanças
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
       </div>
 
       <div class="phone-zone" aria-hidden="true">
@@ -440,6 +498,7 @@
   <section id="novidades">
     <div class="wrap">
       <div class="sec-head">
+        <span class="eyebrow">Últimas atualizações</span>
         <h2>Novidades da versão 2.4</h2>
         <p>Mais cuidado e mais praticidade: avisos de saúde logo ao abrir, nome do remédio lido com mais precisão na receita, explicação simples de cada remédio e os lugares de saúde perto de você numa tela só.</p>
       </div>
@@ -509,9 +568,10 @@
   </section>
 
   <!-- ================= PARA QUEM ================= -->
-  <section>
+  <section class="band">
     <div class="wrap">
       <div class="sec-head">
+        <span class="eyebrow">Feito para a vida real</span>
         <h2>Para quem é o Tomaê?</h2>
         <p>Para quem não pode esquecer um horário — e para quem cuida de alguém que também não pode.</p>
       </div>
@@ -539,6 +599,7 @@
   <section id="funcoes" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
+        <span class="eyebrow">Recursos</span>
         <h2>O que o Tomaê faz por você</h2>
         <p>Cada função foi pensada para o dia a dia real de quem convive com remédios e cuidados de saúde.</p>
       </div>
@@ -645,10 +706,101 @@
     </div>
   </section>
 
+  <!-- ================= AVISOS ================= -->
+  <section id="avisos" style="padding-top:0">
+    <div class="wrap">
+      <div class="health-note">
+        <p><strong>Um aliado da sua rotina de saúde</strong></p>
+        <p>O Tomaê foi feito para ajudar você a lembrar dos remédios, organizar suas
+        consultas e cuidar da alimentação no dia a dia. Para usar com segurança,
+        vale ter em mente alguns avisos:</p>
+        <ul>
+          <li><strong>O uso do aplicativo não substitui consulta, exame nem a sua
+          rotina médica.</strong> Ele é um apoio à organização e não substitui médico,
+          farmacêutico, nutricionista nem qualquer profissional de saúde. Não faz
+          diagnóstico e não altera doses ou tratamentos.</li>
+          <li><strong>Não altere a dose nem interrompa um remédio por conta própria.</strong>
+          Siga sempre a receita e, em caso de dúvida sobre um medicamento, fale com
+          quem receitou ou com o farmacêutico.</li>
+          <li><strong>As informações de nutrição e jejum intermitente são educativas</strong>
+          e não substituem a orientação de médico ou nutricionista. Se você tem alguma
+          condição de saúde, converse com o profissional que acompanha você antes de
+          mudar a alimentação.</li>
+          <li><strong>Seus dados ficam no seu celular.</strong> Remédios, horários e
+          documentos de saúde são guardados no próprio aparelho, para você usar com
+          tranquilidade e privacidade.</li>
+        </ul>
+        <p class="emg">Emergência ou sintoma grave? Procure atendimento imediato:
+        ligue <a href="tel:192">192</a> (SAMU) — ou <a href="tel:193">193</a> (Bombeiros).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EM BREVE: GRANAÊ ================= -->
+  <section id="em-breve" style="padding-top:0">
+    <div class="wrap">
+      <div class="granae">
+        <span class="soon">Em breve</span>
+        <div class="granae-head">
+          <div class="granae-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          </div>
+          <div>
+            <h2>Granaê</h2>
+            <p class="slogan">Sua família no controle das finanças.</p>
+          </div>
+        </div>
+        <p class="lead">
+          A mesma equipe que fez o Tomaê cuidar da sua saúde está preparando o Granaê
+          para cuidar do dinheiro da casa. Nele, cada pessoa da família tem o seu
+          espaço, e todo mundo enxerga junto para onde o dinheiro está indo — sem
+          planilha complicada e sem perder conta no caminho.
+        </p>
+        <div class="granae-grid">
+          <article class="granae-card">
+            <div class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m7 8 5-5 5 5"/><path d="m7 16 5 5 5-5"/></svg></div>
+            <h3>Entradas e saídas por categoria</h3>
+            <p>Salário, mercado, moradia, transporte, saúde, lazer: cada lançamento no seu lugar, para saber exatamente onde o dinheiro foi parar.</p>
+          </article>
+          <article class="granae-card">
+            <div class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+            <h3>A família toda, cada um no seu perfil</h3>
+            <p>Cada integrante acompanha as próprias contas e, ao mesmo tempo, a casa enxerga o conjunto: quem gastou, quem guardou e como está o mês.</p>
+          </article>
+          <article class="granae-card">
+            <div class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></div>
+            <h3>Contas e cartões sob controle</h3>
+            <p>Saldos das contas, limite e fatura do cartão e os vencimentos do mês reunidos, com aviso antes de qualquer conta vencer.</p>
+          </article>
+          <article class="granae-card">
+            <div class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+            <h3>Orçamento com alertas</h3>
+            <p>Defina quanto a casa pode gastar em cada categoria e receba aviso quando estiver chegando perto do limite — antes de estourar, não depois.</p>
+          </article>
+          <article class="granae-card">
+            <div class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+            <h3>Metas para guardar dinheiro</h3>
+            <p>Reserva de emergência, viagem, reforma da casa: acompanhe quanto já guardou e quanto falta para chegar lá, um passo de cada vez.</p>
+          </article>
+          <article class="granae-card">
+            <div class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></div>
+            <h3>Relatórios que dá para entender</h3>
+            <p>Gráficos claros e relatórios completos do mês, da família ou de cada pessoa, prontos para guardar ou compartilhar.</p>
+          </article>
+        </div>
+        <p class="granae-foot">
+          <span class="pill">Em breve para Android</span>
+          <span>Da mesma equipe do Tomaê, na Ginho's Software. Fique de olho nesta página: é aqui que ele vai aparecer primeiro.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= INSTALAR ================= -->
   <section id="instalar" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
+        <span class="eyebrow">Passo a passo</span>
         <h2>Como instalar</h2>
         <p>O Tomaê é distribuído direto por esta página, em arquivo APK para Android. São quatro passos rápidos:</p>
       </div>
@@ -758,35 +910,6 @@
     </div>
   </section>
 
-  <!-- ================= AVISOS ================= -->
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="health-note">
-        <p><strong>Um aliado da sua rotina de saúde</strong></p>
-        <p>O Tomaê foi feito para ajudar você a lembrar dos remédios, organizar suas
-        consultas e cuidar da alimentação no dia a dia. Para usar com segurança,
-        vale ter em mente alguns avisos:</p>
-        <ul>
-          <li><strong>O uso do aplicativo não substitui consulta, exame nem a sua
-          rotina médica.</strong> Ele é um apoio à organização e não substitui médico,
-          farmacêutico, nutricionista nem qualquer profissional de saúde. Não faz
-          diagnóstico e não altera doses ou tratamentos.</li>
-          <li><strong>Não altere a dose nem interrompa um remédio por conta própria.</strong>
-          Siga sempre a receita e, em caso de dúvida sobre um medicamento, fale com
-          quem receitou ou com o farmacêutico.</li>
-          <li><strong>As informações de nutrição e jejum intermitente são educativas</strong>
-          e não substituem a orientação de médico ou nutricionista. Se você tem alguma
-          condição de saúde, converse com o profissional que acompanha você antes de
-          mudar a alimentação.</li>
-          <li><strong>Seus dados ficam no seu celular.</strong> Remédios, horários e
-          documentos de saúde são guardados no próprio aparelho, para você usar com
-          tranquilidade e privacidade.</li>
-        </ul>
-        <p class="emg">Emergência ou sintoma grave? Procure atendimento imediato:
-        ligue <a href="tel:192">192</a> (SAMU) — ou <a href="tel:193">193</a> (Bombeiros).</p>
-      </div>
-    </div>
-  </section>
 
 </main>
 
@@ -797,6 +920,7 @@
     <p class="sig">Desenvolvido por Ginho's Software 1999–2026</p>
     <p>Desenvolvimento: Sergio Adriano Faria</p>
     <p>Revisão e testes: Adriana Froes da Silva</p>
+    <p class="family">Tomaê Saúde e Nutrição · em breve, Granaê — aplicativos da Ginho's Software</p>
   </div>
 </footer>
 

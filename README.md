@@ -9,6 +9,8 @@ Aplicativo Android gratuito de lembrete de medicamentos e acompanhamento da saú
 - Página do aplicativo: https://sergiodeveloper12.github.io/tomae/
 - Manual em PDF e aplicativo para download na página.
 
+**Em breve: Granaê — sua família no controle das finanças.** A mesma equipe do Tomaê está preparando o Granaê, aplicativo de finanças da família: entradas e saídas separadas por categoria, cada integrante com o seu perfil e a visão da casa toda, contas e cartões sob controle, orçamento com alertas, metas para guardar dinheiro e relatórios claros. Em breve para Android, anunciado primeiro na página do Tomaê.
+
 Desenvolvido por Ginho's Software 1999-2026
 
 Desenvolvimento: Sergio Adriano Faria
